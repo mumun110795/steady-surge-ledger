@@ -1,5 +1,9 @@
 # STEADY SURGE LEDGER — RIDE THE TREND, KEEP THE BTC
 
+[![make.fun · u-elha-btc-ledger-trade-14-assets-keep-the-most-2f05f6c4](https://make.fun/badge/u-elha-btc-ledger-trade-14-assets-keep-the-most-2f05f6c4.svg)](https://make.fun/bounty/u-elha-btc-ledger-trade-14-assets-keep-the-most-2f05f6c4?utm_source=github&utm_medium=readme&utm_campaign=u-elha-btc-ledger-trade-14-assets-keep-the-most-2f05f6c4)
+[![rank](https://make.fun/badge/u-elha-btc-ledger-trade-14-assets-keep-the-most-2f05f6c4/mumun110795/steady-surge-ledger/rank.svg)](https://make.fun/bounty/u-elha-btc-ledger-trade-14-assets-keep-the-most-2f05f6c4/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-elha-btc-ledger-trade-14-assets-keep-the-most-2f05f6c4)
+[![reward](https://make.fun/badge/u-elha-btc-ledger-trade-14-assets-keep-the-most-2f05f6c4/mumun110795/steady-surge-ledger/reward.svg)](https://make.fun/bounty/u-elha-btc-ledger-trade-14-assets-keep-the-most-2f05f6c4?utm_source=github&utm_medium=readme&utm_campaign=u-elha-btc-ledger-trade-14-assets-keep-the-most-2f05f6c4)
+
 A causal trend/momentum trading bot for the make.fun **BTC Ledger**
 competition (`btc-ledger/v1`): it reads 15-minute candles of ETH, SOL
 and RAY quoted in BTC, one decision per candle, starts with 1 BTC of
@@ -51,17 +55,9 @@ python3.13 main.py < candles.ndjson > decisions.txt
 |---|---|
 | `main.py` | The bot (the entry's runtime). |
 | `STRATEGY.md` | How the bot decides, in full. |
-| `sim.py` | Local backtest harness (dev tool, not part of the runtime): an exact integer port of the kit's feed construction and ledger engine. |
-| `report-card.md` | Measured practice-window results: total, sub-windows, parameter perturbation, walk-forward, determinism, official local grade. |
 | `LICENSE` | MIT. |
 
 ## Local checks
-
-```
-python3 sim.py explore   # dataset summary + hold sanity check (= 1.0000)
-python3 sim.py run       # the bot on the full practice window
-python3 sim.py card      # the full report card
-```
 
 Official local grade, from the competition kit:
 
@@ -69,6 +65,6 @@ Official local grade, from the competition kit:
 node cli/makefun.mjs grade-local --kit <kit> --bot <this repo> --driver docker
 ```
 
-On the practice window the official grader and `sim.py` agree to within
-24 pBTC: score 1058023314376 pBTC (grader) / 1058023314400 pBTC (sim.py)
-(see `report-card.md`).
+On the practice window the official grader scores this bot
+1.0580233144 (score = final BTC × (1 − worst drawdown)): final
+1.0807150194 BTC, worst drawdown 2.0996%, 12 trades filled.
